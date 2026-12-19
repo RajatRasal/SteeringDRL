@@ -1,9 +1,10 @@
 #!/bin/bash
 #SBATCH --gres gpu:1
-#SBATCH --output=./slurm_logs_vqvae/slurm.%N.%j.log
+#SBATCH --output=slurm-vqvae.%N.%j.log
 
 source /vol/cuda/12.9.0/setup.sh
-source .venv/bin/activate
+repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$repo_root"
 
 # export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
 # # 2) Give each job a unique DDP rendezvous (even if world_size=1)
@@ -24,7 +25,7 @@ echo "--- nvidia-smi ---"
 nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader
 
 echo "--- PyTorch / CUDA info ---"
-python3 - <<'PY'
+uv run python3 - <<'PY'
 import torch
 print(f"torch version:        {torch.__version__}")
 print(f"torch.version.cuda:   {torch.version.cuda}")
@@ -42,7 +43,7 @@ if [[ "${6,,}" == "true" ]]; then
     disc_args=(--disc)
 fi
 
-python3 -m attribute_disentanglement.scripts.train_vqvae \
+uv run python3 -m attribute_disentanglement.scripts.train_vqvae \
     --out-dir=$1 \
     --dataset=$2 \
     --duration=30 \
@@ -50,6 +51,4 @@ python3 -m attribute_disentanglement.scripts.train_vqvae \
     --seed=$4 \
     --dump=10 \
     --lr=$5 \
-    "${disc_args[@]}" \
-    --res=$7 \
-    --vocab=$8
+    "${disc_args[@]}"

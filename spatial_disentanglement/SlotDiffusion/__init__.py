@@ -1,1 +1,0 @@
-"""SlotDiffusion project package."""

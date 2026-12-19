@@ -1,0 +1,43 @@
+[project]
+name = "diffusion-representation-learning"
+version = "0.1.0"
+description = "Attribute and spatial disentanglement research code"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "accelerate",
+    "clean-fid",
+    "clip-anytorch",
+    "einops",
+    "h5py==3.11.0",
+    "imageio[ffmpeg]",
+    "jupyter",
+    "jsonmerge",
+    "kornia",
+    "lpips==0.1.4",
+    "matplotlib==3.9.4",
+    "moviepy==1.0.3",
+    "numpy>=1.23.5,<1.24",
+    "omegaconf",
+    "opencv-python==4.6.0.66",
+    "pandas==2.3.3",
+    "pillow",
+    "pycocotools==2.0.6",
+    "pytorch-fid",
+    "pyyaml",
+    "requests",
+    "scikit-image",
+    "scikit-learn",
+    "scipy",
+    "seaborn==0.13.2",
+    "tensorboard",
+    "tensorflow==2.12.0",
+    "torch==2.9.1",
+    "torchmetrics==0.10.3",
+    "torchvision==0.24.1",
+    "tqdm",
+    "transformers==4.57.3",
+    "wandb",
+]
+
+[tool.uv]
+package = false

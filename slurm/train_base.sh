@@ -1,17 +1,18 @@
 #!/bin/bash
 #SBATCH --gres gpu:1
-#SBATCH --output=./slurm_logs/slurm.%N.%j.log
+#SBATCH --output=slurm-attribute.%N.%j.log
 
 source /vol/cuda/12.9.0/setup.sh
 
-source .venv/bin/activate
+repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$repo_root"
 
 echo "=== Node: $(hostname) ==="
 echo "--- nvidia-smi ---"
 nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader
 
 echo "--- PyTorch / CUDA info ---"
-python3 - <<'PY'
+uv run python3 - <<'PY'
 import torch
 print(f"torch version:        {torch.__version__}")
 print(f"torch.version.cuda:   {torch.version.cuda}")
@@ -24,7 +25,7 @@ else:
     print("CUDA not available.")
 PY
 
-python3 -m attribute_disentanglement.scripts.train2 \
+uv run python3 -m attribute_disentanglement.scripts.train \
     --name=$1 \
     --batch-size=$2 \
     --config=$3 \

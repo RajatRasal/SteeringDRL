@@ -13,7 +13,6 @@ import numpy as np
 from collections import defaultdict
 from typing import Dict, Any, Optional, List
 
-import safetensors.torch as safetorch
 import torch
 import torch._dynamo
 from torch import multiprocessing as mp
@@ -198,8 +197,6 @@ def main():
                    help='reset the EMA')
     p.add_argument('--resume', type=str,
                    help='the checkpoint to resume from')
-    p.add_argument('--resume-inference', type=str,
-                   help='the inference checkpoint to resume from')
     p.add_argument('--sample-n', type=int, default=64,
                    help='the number of images to sample for demo grids')
     p.add_argument('--save-every', type=int, default=10000,
@@ -425,14 +422,6 @@ def main():
             max_value=ema_sched_config['max_value'],
         )
         ema_stats = {}
-
-    if args.resume_inference:
-        # if accelerator.is_main_process:
-        print(f'Loading {args.resume_inference}...')
-        ckpt = safetorch.load_file(args.resume_inference)
-        model.inner_model.load_state_dict(ckpt)
-        model_ema.inner_model.load_state_dict(ckpt)
-        del ckpt
 
     evaluate_enabled = args.evaluate_every > 0
     metrics_log = None

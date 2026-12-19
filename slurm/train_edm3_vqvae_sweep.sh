@@ -10,7 +10,7 @@
 #SBATCH --array=0-49
 #SBATCH --gres=gpu:1
 #SBATCH --partition=gpus24,gpus48
-#SBATCH --output=./slurm_logs/slurm.%N.%A_%a.log
+#SBATCH --output=slurm-edm3-vq.%N.%A_%a.log
 
 set -euo pipefail
 
@@ -18,7 +18,6 @@ repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$repo_root"
 
 source /vol/cuda/12.9.0/setup.sh
-source .venv/bin/activate
 
 task_id=${SLURM_ARRAY_TASK_ID:?SLURM_ARRAY_TASK_ID is required}
 save_every=${SAVE_EVERY:-4500}
@@ -59,7 +58,7 @@ echo "Save every: $save_every steps ($((save_every * 128)) images)"
 echo "Output: ckpts/$exp_name/$run_name"
 nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader
 
-python3 -m attribute_disentanglement.scripts.train2 \
+uv run python3 -m attribute_disentanglement.scripts.train \
     --name="$run_name" \
     --batch-size=128 \
     --config="$config" \

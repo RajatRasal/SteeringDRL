@@ -63,11 +63,7 @@ def load_config(path_or_dict):
     }
     if not isinstance(path_or_dict, dict):
         file = Path(path_or_dict)
-        if file.suffix == '.safetensors':
-            metadata = utils.get_safetensors_metadata(file)
-            config = json.loads(metadata['config'])
-        else:
-            config = json.loads(file.read_text())
+        config = json.loads(file.read_text())
     else:
         config = path_or_dict
     if config['model']['type'] == 'image_v3':

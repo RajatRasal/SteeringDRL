@@ -8,9 +8,9 @@ wandb/*
 *.csv
 .env
 .venv
-*.safetensors
 *.json
 slurm_logs*
+slurm-*.log
 *.png
 
 datasets/*
